@@ -85,3 +85,21 @@ button {
     padding: 5px 10px;
     border-radius: 4px;
 }
+
+.error-msg {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+    display: none; /* Oculto por defecto */
+}
+
+/* Clases que se añaden desde Javascript */
+.error-msg.mostrar-error {
+    display: block;
+}
+
+.input-wrap.borde-error {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}

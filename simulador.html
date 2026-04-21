@@ -10,82 +10,168 @@
     <link rel="stylesheet" href="simulador.css">
 </head>
 <body>
+
     <nav class="navbar">
         <div class="nav-inner">
             <a href="#" class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="38" height="38" rx="9" fill="#c9a84c"/>
+                        <polygon points="19,7 32,30 6,30" fill="#0a1628"/>
+                        <polygon points="19,13 26,27 12,27" fill="#c9a84c" opacity="0.45"/>
+                        <circle cx="19" cy="22" r="3.2" fill="#0a1628"/>
+                    </svg>
+                </div>
                 <div class="logo-text">
                     <span class="logo-name">BANCO ANDINO</span>
+                    <span class="logo-slogan">Crece con nosotros</span>
                 </div>
             </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link">Inicio</a></li>
+                <li><a href="#" class="nav-link active">Simulador</a></li>
+                <li><a href="#" class="nav-link">Tasas</a></li>
+                <li><a href="#" class="nav-link">Sucursales</a></li>
+                <li><a href="#" class="nav-link nav-link--new">Inversiones ✦</a></li>
+            </ul>
         </div>
     </nav>
 
+    <div class="hero">
+        <div class="hero-inner">
+            <p class="hero-eyebrow">Herramienta financiera</p>
+            <h1 class="hero-title">Simulador de Crédito</h1>
+            <p class="hero-subtitle">Ingresa tus datos y descubre en segundos si calificas para un crédito</p>
+        </div>
+        <div class="hero-shape" aria-hidden="true"></div>
+    </div>
+
     <main class="main-content">
         <div class="card">
+
             <div class="section-header">
+                <span class="section-number">01</span>
                 <h2>Situación Financiera</h2>
             </div>
+
             <div class="form-grid">
-                <div class="field">
+                <div class="field field--full">
                     <label for="txtIngresos">Ingresos mensuales</label>
-                    <input type="number" id="txtIngresos" placeholder="1000.00">
+                    <div class="input-wrap" id="wrapIngresos">
+                        <span class="input-prefix">$</span>
+                        <input type="number" id="txtIngresos" placeholder="Ej: 1000.00">
+                    </div>
+                    <div class="error-msg" id="errIngresos"></div>
                 </div>
+
                 <div class="field">
                     <label for="txtArriendo">Arriendo</label>
-                    <input type="number" id="txtArriendo" placeholder="0.00">
+                    <div class="input-wrap" id="wrapArriendo">
+                        <span class="input-prefix">$</span>
+                        <input type="number" id="txtArriendo" placeholder="0.00">
+                    </div>
+                    <div class="error-msg" id="errArriendo"></div>
                 </div>
+
                 <div class="field">
                     <label for="txtAlimentacion">Alimentación</label>
-                    <input type="number" id="txtAlimentacion" placeholder="0.00">
+                    <div class="input-wrap" id="wrapAlimentacion">
+                        <span class="input-prefix">$</span>
+                        <input type="number" id="txtAlimentacion" placeholder="0.00">
+                    </div>
+                    <div class="error-msg" id="errAlimentacion"></div>
                 </div>
-                <div class="field">
+
+                <div class="field field--full">
                     <label for="txtVarios">Varios</label>
-                    <input type="number" id="txtVarios" placeholder="0.00">
+                    <div class="input-wrap" id="wrapVarios">
+                        <span class="input-prefix">$</span>
+                        <input type="number" id="txtVarios" placeholder="0.00">
+                    </div>
+                    <div class="error-msg" id="errVarios"></div>
                 </div>
             </div>
 
             <div class="results-row">
-                <p>Total egresos: $<span id="spnTotalEgresos">0.00</span></p>
-                <p>Disponible: $<span id="spnDisponible">0.00</span></p>
-                <p>Capacidad de pago: $<span id="spnCapacidadPago">0.00</span></p>
+                <div class="result-chip">
+                    <span class="result-chip__label">Total egresos</span>
+                    <span class="result-chip__value" id="spnTotalEgresos">—</span>
+                </div>
+                <div class="result-chip">
+                    <span class="result-chip__label">Disponible mensual</span>
+                    <span class="result-chip__value" id="spnDisponible">—</span>
+                </div>
+                <div class="result-chip result-chip--gold">
+                    <span class="result-chip__label">Capacidad de pago</span>
+                    <span class="result-chip__value" id="spnCapacidadPago">—</span>
+                </div>
             </div>
 
-            <hr>
+            <div class="divider"></div>
 
             <div class="section-header">
+                <span class="section-number">02</span>
                 <h2>Solicitud de Crédito</h2>
             </div>
+
             <div class="form-grid">
                 <div class="field">
                     <label for="txtMonto">Monto solicitado</label>
-                    <input type="number" id="txtMonto" placeholder="5000">
+                    <div class="input-wrap" id="wrapMonto">
+                        <span class="input-prefix">$</span>
+                        <input type="number" id="txtMonto" placeholder="Ej: 5000.00">
+                    </div>
+                    <div class="error-msg" id="errMonto"></div>
                 </div>
+
                 <div class="field">
                     <label for="txtPlazo">Plazo (años)</label>
-                    <input type="number" id="txtPlazo" placeholder="2">
+                    <div class="input-wrap" id="wrapPlazo">
+                        <span class="input-prefix">yr</span>
+                        <input type="number" id="txtPlazo" placeholder="Ej: 2">
+                    </div>
+                    <div class="error-msg" id="errPlazo"></div>
                 </div>
-                <div class="field">
-                    <label for="txtTasaInteres">Tasa interés (%)</label>
-                    <input type="number" id="txtTasaInteres" placeholder="10">
+
+                <div class="field field--full">
+                    <label for="txtTasaInteres">Tasa de interés anual (%)</label>
+                    <div class="input-wrap" id="wrapTasa">
+                        <span class="input-prefix">%</span>
+                        <input type="number" id="txtTasaInteres" placeholder="Ej: 10">
+                    </div>
+                    <div class="error-msg" id="errTasa"></div>
                 </div>
             </div>
 
             <div class="results-row">
-                <p>Interés a pagar: $<span id="spnInteresPagar">0.00</span></p>
-                <p>Total préstamo: $<span id="spnTotalPrestamo">0.00</span></p>
-                <p>Cuota mensual: $<span id="spnCuotaMensual">0.00</span></p>
+                <div class="result-chip">
+                    <span class="result-chip__label">Interés a pagar</span>
+                    <span class="result-chip__value" id="spnInteresPagar">—</span>
+                </div>
+                <div class="result-chip">
+                    <span class="result-chip__label">Total préstamo</span>
+                    <span class="result-chip__value" id="spnTotalPrestamo">—</span>
+                </div>
+                <div class="result-chip result-chip--gold">
+                    <span class="result-chip__label">Cuota mensual</span>
+                    <span class="result-chip__value" id="spnCuotaMensual">—</span>
+                </div>
             </div>
 
             <div class="estado-box">
-                <p>Estado de crédito: <span id="spnEstadoCredito">ANALIZANDO...</span></p>
+                <span class="estado-label">Estado de crédito:</span>
+                <span class="estado-badge" id="spnEstadoCredito">ANALIZANDO...</span>
             </div>
 
             <div class="buttons">
-                <button id="btnCalcularCredito">Calcular Crédito</button>
-                <button id="btnReiniciar">Reiniciar</button>
+                <button id="btnCalcularCredito" class="btn btn--primary">Calcular Crédito</button>
+                <button id="btnReiniciar" class="btn btn--secondary">Reiniciar</button>
             </div>
+
         </div>
+        <p class="nota-legal">* Simulación referencial. Los valores reales pueden variar según análisis crediticio. Incluye USD 100 por impuestos y contribución SOLCA.</p>
     </main>
+
     <script src="funciones.js"></script>
     <script src="simulador.js"></script>
 </body>
