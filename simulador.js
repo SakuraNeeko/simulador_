@@ -1,68 +1,86 @@
 function calcular() {
-    // 1. Leer los valores
+    // Leer ingresos
     let ingresosStr = document.getElementById("txtIngresos").value;
-    let egresosStr = document.getElementById("txtEgresos").value;
-    
-    // Convertir a float
     let ingresos = parseFloat(ingresosStr);
-    let egresos = parseFloat(egresosStr);
+    if (isNaN(ingresos)) ingresos = 0;
     
-    // Calcular disponible
+    // Leer varios egresos y sumarlos
+    let arriendoStr = document.getElementById("txtArriendo").value;
+    let aliStr = document.getElementById("txtAlimentacion").value;
+    let varStr = document.getElementById("txtVarios").value;
+    
+    let arriendo = parseFloat(arriendoStr);
+    let alimentacion = parseFloat(aliStr);
+    let varios = parseFloat(varStr);
+    
+    if (isNaN(arriendo)) arriendo = 0;
+    if (isNaN(alimentacion)) alimentacion = 0;
+    if (isNaN(varios)) varios = 0;
+    
+    let egresos = arriendo + alimentacion + varios;
+    document.getElementById("spnTotalEgresos").innerText = egresos.toFixed(2);
+    
     let disponible = calcularDisponible(ingresos, egresos);
+    document.getElementById("spnDisponible").innerText = disponible.toFixed(2);
     
-    // Mostrar si disponible
-    document.getElementById("spnDisponible").innerText = disponible;
-    
-    // Calcular la capacidad de pago
     let capacidad = calcularCapacidadPago(disponible);
+    document.getElementById("spnCapacidadPago").innerText = capacidad.toFixed(2);
     
-    // Mostrar la capacidad
-    document.getElementById("spnCapacidadPago").innerText = capacidad;
-
-    // leer datos credito
-
     let montoStr = document.getElementById("txtMonto").value;
     let plazoStr = document.getElementById("txtPlazo").value;
     let tasaStr = document.getElementById("txtTasaInteres").value;
     
-    let monto = parseInt(montoStr);
+    let monto = parseFloat(montoStr);
     let plazo = parseInt(plazoStr);
-    let tasa = parseInt(tasaStr);
+    let tasa = parseFloat(tasaStr);
+    
+    if (isNaN(monto)) monto = 0;
+    if (isNaN(plazo)) plazo = 0;
+    if (isNaN(tasa)) tasa = 0;
     
     let interes = calcularInteresSimple(monto, tasa, plazo);
-    document.getElementById("spnInteresPagar").innerText = interes;
+    document.getElementById("spnInteresPagar").innerText = interes.toFixed(2);
     
     let total = calcularTotalPagar(monto, interes);
-    document.getElementById("spnTotalPrestamo").innerText = total;
+    document.getElementById("spnTotalPrestamo").innerText = total.toFixed(2);
     
     let cuota = calcularCuotaMensual(total, plazo);
-    document.getElementById("spnCuotaMensual").innerText = cuota;
-
-    // Aprobacion
-
+    document.getElementById("spnCuotaMensual").innerText = cuota.toFixed(2);
+    
     let estaAprobado = aprobarCredito(capacidad, cuota);
     let spanEstado = document.getElementById("spnEstadoCredito");
     
     if (estaAprobado == true) {
-        spanEstado.innerText = "CREDITO APROBADO";
+        spanEstado.innerText = "CRÉDITO APROBADO";
+        spanEstado.style.backgroundColor = "#2ecc71";
+        spanEstado.style.color = "white";
     } else {
-        spanEstado.innerText = "CREDITO RECHAZADO";
+        spanEstado.innerText = "CRÉDITO RECHAZADO";
+        spanEstado.style.backgroundColor = "#e74c3c";
+        spanEstado.style.color = "white";
     }
 }
 
 function reiniciar() {
     document.getElementById("txtIngresos").value = "";
-    document.getElementById("txtEgresos").value = "";
+    document.getElementById("txtArriendo").value = "";
+    document.getElementById("txtAlimentacion").value = "";
+    document.getElementById("txtVarios").value = "";
     document.getElementById("txtMonto").value = "";
     document.getElementById("txtPlazo").value = "";
     document.getElementById("txtTasaInteres").value = "";
     
-    document.getElementById("spnDisponible").innerText = "";
-    document.getElementById("spnCapacidadPago").innerText = "";
-    document.getElementById("spnInteresPagar").innerText = "";
-    document.getElementById("spnTotalPrestamo").innerText = "";
-    document.getElementById("spnCuotaMensual").innerText = "";
-    document.getElementById("spnEstadoCredito").innerText = "ANALIZANDO...";
+    document.getElementById("spnTotalEgresos").innerText = "0.00";
+    document.getElementById("spnDisponible").innerText = "0.00";
+    document.getElementById("spnCapacidadPago").innerText = "0.00";
+    document.getElementById("spnInteresPagar").innerText = "0.00";
+    document.getElementById("spnTotalPrestamo").innerText = "0.00";
+    document.getElementById("spnCuotaMensual").innerText = "0.00";
+    
+    let spanEstado = document.getElementById("spnEstadoCredito");
+    spanEstado.innerText = "ANALIZANDO...";
+    spanEstado.style.backgroundColor = "transparent";
+    spanEstado.style.color = "#333";
 }
 
 let botonCalcular = document.getElementById("btnCalcularCredito");

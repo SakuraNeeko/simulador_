@@ -1,0 +1,16 @@
+PROMPTS UTILIZADOS (MEJORAS VISUALES):
+
+Prompt 1: Estilo base y colores empresariales
+"Actúa como un diseñador web. Tengo un simulador de crédito en HTML básico y quiero darle un aspecto empresarial y profesional. Inventa un banco llamado 'Banco Andino'. Usa una paleta de colores elegante con azul marino y dorado. Dame el CSS inicial para cambiar la fuente, el fondo de la página y crear una barra de navegación superior atractiva."
+
+Prompt 2: Diseño de la tarjeta principal
+"Ahora quiero mejorar el contenedor principal donde están los datos. Dame el código CSS para que ese contenedor parezca una tarjeta blanca con bordes redondeados y una sombra suave. Además, separa visualmente la sección de 'Situación Financiera' de la de 'Solicitud de Crédito' usando líneas o títulos más elegantes."
+
+Prompt 3: Estilo de los campos de texto (inputs)
+"El formulario aún se ve muy básico. Escribe el CSS necesario para que las cajas de texto (inputs) ocupen el 100% del espacio disponible, tengan bordes suaves, un poco de relleno (padding) para que no se vean apretadas, y que cambien ligeramente de color cuando hago clic en ellas."
+
+Prompt 4: Botones y etiquetas de resultados
+"Quiero que los botones se vean modernos. Haz que el botón de 'Calcular Crédito' sea azul marino y el de 'Reiniciar' sea gris claro. Ambos deben cambiar un poco su opacidad al pasar el mouse por encima. También, dale un estilo de 'etiqueta' al texto donde sale el Estado del Crédito (ANALIZANDO...)."
+
+Prompt 5: Diseño Responsive (Adaptable a celulares)
+"Por último, necesito que este diseño sea responsive. Dame las reglas CSS (media queries) necesarias para que si abro la página en un teléfono móvil, las columnas se adapten al tamaño de la pantalla, los márgenes se reduzcan y todo se pueda leer correctamente sin tener que hacer zoom."

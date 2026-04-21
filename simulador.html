@@ -3,44 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Crédito</title>
+    <title>Simulador de Crédito — Banco Andino</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="simulador.css">
 </head>
 <body>
-
-    <div class="container">
-        <h1>Simulador de Crédito</h1>
-
-        <h2>Datos financieros</h2>
-        <label for="txtIngresos">Ingresos:</label>
-        <input type="text" id="txtIngresos">
-
-        <label for="txtEgresos">Egresos:</label>
-        <input type="text" id="txtEgresos">
-
-        <p>Disponible: <span id="spnDisponible"></span></p>
-        <p>Capacidad de pago mensual: <span id="spnCapacidadPago"></span></p>
-
-        <h2>Solicitud de crédito</h2>
-        <label for="txtMonto">Monto:</label>
-        <input type="text" id="txtMonto">
-
-        <label for="txtPlazo">Plazo en años:</label>
-        <input type="text" id="txtPlazo">
-
-        <label for="txtTasaInteres">Tasa de interés:</label>
-        <input type="text" id="txtTasaInteres">
-
-        <p>Interés a pagar: <span id="spnInteresPagar"></span></p>
-        <p>Total préstamo: <span id="spnTotalPrestamo"></span></p>
-        <p>Cuota mensual: <span id="spnCuotaMensual"></span></p>
-        <p>Estado de crédito: <span id="spnEstadoCredito">ANALIZANDO...</span></p>
-
-        <div class="buttons">
-            <button id="btnCalcularCredito">Calcular Crédito</button>
-            <button id="btnReiniciar">Reiniciar</button>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <div class="logo-text">
+                    <span class="logo-name">BANCO ANDINO</span>
+                </div>
+            </a>
         </div>
-    </div>
+    </nav>
 
+    <main class="main-content">
+        <div class="card">
+            <div class="section-header">
+                <h2>Situación Financiera</h2>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="txtIngresos">Ingresos mensuales</label>
+                    <input type="number" id="txtIngresos" placeholder="1000.00">
+                </div>
+                <div class="field">
+                    <label for="txtArriendo">Arriendo</label>
+                    <input type="number" id="txtArriendo" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label for="txtAlimentacion">Alimentación</label>
+                    <input type="number" id="txtAlimentacion" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label for="txtVarios">Varios</label>
+                    <input type="number" id="txtVarios" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="results-row">
+                <p>Total egresos: $<span id="spnTotalEgresos">0.00</span></p>
+                <p>Disponible: $<span id="spnDisponible">0.00</span></p>
+                <p>Capacidad de pago: $<span id="spnCapacidadPago">0.00</span></p>
+            </div>
+
+            <hr>
+
+            <div class="section-header">
+                <h2>Solicitud de Crédito</h2>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="txtMonto">Monto solicitado</label>
+                    <input type="number" id="txtMonto" placeholder="5000">
+                </div>
+                <div class="field">
+                    <label for="txtPlazo">Plazo (años)</label>
+                    <input type="number" id="txtPlazo" placeholder="2">
+                </div>
+                <div class="field">
+                    <label for="txtTasaInteres">Tasa interés (%)</label>
+                    <input type="number" id="txtTasaInteres" placeholder="10">
+                </div>
+            </div>
+
+            <div class="results-row">
+                <p>Interés a pagar: $<span id="spnInteresPagar">0.00</span></p>
+                <p>Total préstamo: $<span id="spnTotalPrestamo">0.00</span></p>
+                <p>Cuota mensual: $<span id="spnCuotaMensual">0.00</span></p>
+            </div>
+
+            <div class="estado-box">
+                <p>Estado de crédito: <span id="spnEstadoCredito">ANALIZANDO...</span></p>
+            </div>
+
+            <div class="buttons">
+                <button id="btnCalcularCredito">Calcular Crédito</button>
+                <button id="btnReiniciar">Reiniciar</button>
+            </div>
+        </div>
+    </main>
+    <script src="funciones.js"></script>
+    <script src="simulador.js"></script>
 </body>
 </html>
